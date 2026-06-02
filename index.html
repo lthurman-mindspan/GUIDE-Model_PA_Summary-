@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindspan · PA Evolution Summary · Vol. I, No. 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F1E8;
+    --paper-warm: #EFE9DA;
+    --paper-soft: #FAF6EE;
+    --ink: #1A1814;
+    --ink-soft: #3D362A;
+    --muted: #8A8275;
+    --rule-light: #D5CFC0;
+    --terracotta: #B14D33;
+    --terracotta-soft: #E8C9BD;
+    --olive: #5C6B3F;
+    --olive-soft: #D5DEC0;
+    --ochre: #C89535;
+    --ochre-soft: #F2DDA8;
+    --indigo: #2E3859;
+    --teal: #3A5C5A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+    font-feature-settings: "kern", "liga", "calt", "tnum";
+  }
+
+  /* ============================================================
+     MASTHEAD
+     ============================================================ */
+  .masthead {
+    padding: 32px 56px 20px;
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .masthead-top-left { color: var(--ink); }
+  .masthead-top-right { color: var(--terracotta); }
+
+  .flag {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+
+  .flag-period { color: var(--terracotta); }
+
+  .flag-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 24px;
+    color: var(--ink-soft);
+    font-weight: 400;
+    margin-top: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .privacy {
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+    padding: 4px 12px;
+    letter-spacing: 1.5px;
+  }
+
+  /* ============================================================
+     CONTAINER
+     ============================================================ */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+
+  /* ============================================================
+     SECTION COMMON
+     ============================================================ */
+  .section {
+    padding: 72px 0 24px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--terracotta);
+    margin-bottom: 12px;
+    padding: 4px 0;
+    border-top: 2px solid var(--terracotta);
+    border-bottom: 2px solid var(--terracotta);
+  }
+
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+    max-width: 820px;
+  }
+
+  .section-dek {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 740px;
+    margin-bottom: 40px;
+    letter-spacing: -0.1px;
+  }
+
+  /* ============================================================
+     HERO + EXECUTIVE READ
+     ============================================================ */
+  .hero {
+    padding: 64px 0 56px;
+    border-bottom: 4px double var(--ink);
+  }
+
+  .hero-eyebrow {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -2.5px;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terracotta);
+  }
+
+  .hero-dek {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+
+  /* ============================================================
+     EXEC READ - 6 Key Change Tiles
+     ============================================================ */
+  .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule-light);
+    border: 1px solid var(--rule-light);
+    margin-top: 32px;
+  }
+
+  .tile {
+    background: var(--paper-soft);
+    padding: 28px 24px 24px;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .tile:hover { background: var(--paper-warm); }
+
+  .tile-num {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--terracotta);
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+  }
+
+  .tile.benefit .tile-num { color: var(--olive); }
+
+  .tile h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .tile p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* The Bottom Line — inverted callout */
+  .bottom-line {
+    background: var(--ink);
+    color: white;
+    padding: 36px 40px;
+    margin: 48px 0 0;
+    position: relative;
+  }
+
+  .bottom-line-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--ochre-soft);
+    margin-bottom: 14px;
+  }
+
+  .bottom-line-text {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  /* ============================================================
+     TIMELINE — Visual evolution of 5 PA versions
+     ============================================================ */
+  .timeline-block {
+    background: var(--paper-warm);
+    padding: 56px 0;
+    margin: 64px -56px 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .timeline-block .container {
+    padding: 0 56px;
+  }
+
+  .timeline-block .section-tag {
+    color: var(--indigo);
+    border-color: var(--indigo);
+  }
+
+  .timeline {
+    margin-top: 32px;
+    position: relative;
+  }
+
+  /* The vertical spine */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 87px;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: var(--rule-light);
+    z-index: 1;
+  }
+
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    align-items: start;
+  }
+
+  .tl-item + .tl-item {
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .tl-item.current {
+    background: linear-gradient(90deg, var(--ochre-soft) 0%, transparent 80%);
+    margin: 0 -16px;
+    padding: 28px 16px;
+    border-radius: 4px;
+  }
+
+  .tl-date {
+    position: relative;
+    z-index: 2;
+    text-align: right;
+    padding-right: 16px;
+  }
+
+  .tl-date-year {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -1px;
+  }
+
+  .tl-item.current .tl-date-year { color: var(--terracotta); }
+
+  .tl-date-day {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  /* The dot on the spine */
+  .tl-item::after {
+    content: '';
+    position: absolute;
+    left: 80px;
+    top: 36px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--muted);
+    z-index: 3;
+  }
+
+  .tl-item.current::after {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    width: 20px;
+    height: 20px;
+    left: 78px;
+    top: 34px;
+    box-shadow: 0 0 0 4px rgba(177, 77, 51, 0.15);
+  }
+
+  .tl-content {
+    padding-left: 32px;
+  }
+
+  .tl-content-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tl-content h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .tl-content h3 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+
+  .tl-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--muted);
+    border: 1px solid var(--rule-light);
+  }
+
+  .tl-item.current .tl-badge {
+    background: var(--terracotta);
+    color: white;
+    border-color: var(--terracotta);
+  }
+
+  .tl-content p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  .tl-content p strong { color: var(--ink); font-weight: 600; }
+
+  .tl-signed {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule-light);
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .tl-signed strong { color: var(--ink); font-style: normal; font-weight: 600; }
+
+  /* ============================================================
+     AT-A-GLANCE TABLE — Document inventory
+     ============================================================ */
+  .inventory {
+    margin-top: 32px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .inv-row {
+    display: grid;
+    grid-template-columns: 2.5fr 2fr 2fr 2fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule-light);
+    align-items: baseline;
+  }
+
+  .inv-row.header {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 14px 0;
+  }
+
+  .inv-doc {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .inv-meta {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .inv-fate {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+
+  .inv-fate.kept { color: var(--olive); }
+
+  .flag-note {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--paper-warm);
+    border-left: 4px solid var(--terracotta);
+  }
+
+  .flag-note-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+
+  .flag-note p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     DELTA BLOCKS — The six numbered changes side-by-side
+     ============================================================ */
+  .delta {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .delta:first-of-type { border-top: none; margin-top: 24px; padding-top: 0; }
+
+  .delta-head {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+
+  .delta-num {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 84px;
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--terracotta);
+    letter-spacing: -2px;
+  }
+
+  .delta.benefit .delta-num { color: var(--olive); }
+
+  .delta-tag {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+
+  .delta.benefit .delta-tag { color: var(--olive); }
+
+  .delta-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+    color: var(--ink);
+  }
+
+  .delta-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+
+  .compare-box {
+    padding: 22px 24px;
+    border-radius: 6px;
+  }
+
+  .compare-box.current {
+    background: var(--paper-warm);
+  }
+
+  .compare-box.incoming {
+    background: var(--ochre-soft);
+  }
+
+  .compare-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .compare-box.current .compare-label { color: var(--muted); }
+  .compare-box.incoming .compare-label { color: var(--terracotta); }
+
+  .compare-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .compare-body {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .compare-box.incoming .compare-body { color: var(--ink); }
+
+  .compare-body strong { color: var(--ink); font-weight: 700; }
+
+  .delta-cite {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 4px;
+    padding-left: 124px;
+  }
+
+  /* ============================================================
+     TAKEAWAYS - Net Position
+     ============================================================ */
+  .takeaways {
+    margin-top: 24px;
+  }
+
+  .takeaway {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule-light);
+    align-items: baseline;
+  }
+
+  .takeaway:last-child { border-bottom: none; }
+
+  .takeaway-num {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: -1.5px;
+    line-height: 0.9;
+  }
+
+  .takeaway h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .takeaway p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     NEXT STEPS - Numbered actions
+     ============================================================ */
+  .actions {
+    margin-top: 24px;
+  }
+
+  .action {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rule-light);
+    align-items: baseline;
+  }
+
+  .action:last-child { border-bottom: none; }
+
+  .action-num {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: -1.5px;
+    line-height: 0.9;
+  }
+
+  .action h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .action p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     GLOSSARY APPENDIX
+     ============================================================ */
+  .glossary-section {
+    background: var(--paper-warm);
+    border-top: 4px double var(--ink);
+    border-bottom: 4px double var(--ink);
+    padding: 64px 0;
+    margin: 72px -56px 0;
+  }
+
+  .glossary-section .container { padding: 0 56px; }
+
+  .glossary-section .section-tag {
+    color: var(--indigo);
+    border-color: var(--indigo);
+  }
+
+  .glossary-grid {
+    columns: 2;
+    column-gap: 48px;
+    margin-top: 32px;
+  }
+
+  .gloss {
+    break-inside: avoid;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(26, 24, 20, 0.12);
+  }
+
+  .gloss:last-of-type { border-bottom: none; }
+
+  .gloss-term {
+    margin-bottom: 4px;
+  }
+
+  .gloss-acronym {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: -0.3px;
+  }
+
+  .gloss-full {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-left: 10px;
+    text-transform: uppercase;
+  }
+
+  .gloss-def {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .gloss-def strong { color: var(--ink); font-weight: 600; }
+
+  /* ============================================================
+     COLOPHON
+     ============================================================ */
+  .colophon {
+    padding: 40px 56px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 2;
+    background: var(--paper);
+  }
+
+  .colophon strong { color: var(--ink); }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 900px) {
+    .masthead { padding-left: 28px; padding-right: 28px; }
+    .container { padding-left: 28px; padding-right: 28px; }
+    .colophon { padding-left: 28px; padding-right: 28px; }
+    .timeline-block { margin-left: -28px; margin-right: -28px; padding: 40px 0; }
+    .timeline-block .container { padding: 0 28px; }
+    .glossary-section { margin-left: -28px; margin-right: -28px; padding: 40px 0; }
+    .glossary-section .container { padding: 0 28px; }
+
+    .flag { font-size: 36px; letter-spacing: -1px; }
+    .flag-sub { font-size: 18px; }
+    .hero h1 { font-size: 40px; }
+    h2 { font-size: 32px; }
+
+    .tiles-grid { grid-template-columns: 1fr; }
+
+    .timeline::before { left: 12px; }
+    .tl-item { grid-template-columns: 1fr; gap: 12px; }
+    .tl-item::after { left: 4px; top: 36px; }
+    .tl-item.current::after { left: 2px; top: 34px; }
+    .tl-date { text-align: left; padding-right: 0; padding-left: 32px; }
+    .tl-content { padding-left: 32px; }
+
+    .inv-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+    .inv-row.header { display: none; }
+    .inv-meta::before { content: attr(data-label) " · "; color: var(--muted); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+    .inv-fate::before { content: "Fate: "; color: var(--muted); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; font-style: normal; }
+
+    .delta-head { grid-template-columns: 1fr; gap: 8px; }
+    .delta-num { font-size: 56px; }
+    .delta-compare { grid-template-columns: 1fr; }
+    .delta-cite { padding-left: 0; }
+
+    .takeaway, .action { grid-template-columns: 1fr; gap: 8px; }
+
+    .glossary-grid { columns: 1; }
+  }
+
+  @media print {
+    body { background: white; font-size: 11pt; }
+    .masthead, .timeline-block, .glossary-section, .colophon { background: white; }
+    h2, .hero h1, .flag { page-break-after: avoid; }
+    .section, .delta, .takeaway, .action, .gloss, .tl-item { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     MASTHEAD
+     ============================================================ -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-top-left">MINDSPAN · STRATEGIC BRIEF</span>
+    <span class="masthead-top-right">VOL. I · NO. 1</span>
+  </div>
+
+  <div class="flag">Participation Agreement Evolution<span class="flag-period">.</span></div>
+  <div class="flag-sub">New CMS GUIDE Model participant agreement updates · May 12, 2026 PA</div>
+
+  <div class="masthead-meta">
+    <span style="text-transform: none; letter-spacing: 0.5px; font-size: 13px;"><strong style="color: var(--ink);">RiiiD Medical Group Irvine-Mindspan</strong> <span style="color: var(--muted);">· GUIDE-RFA-00789</span></span>
+    <span class="privacy">● INTERNAL · NOT FOR DISTRIBUTION</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero-eyebrow">The Executive Read</div>
+    <h1>Summary Overview</h1>
+    <p class="hero-dek">The Second Amended and Restated PA replaces every PA document Mindspan has signed to date. Six things change in ways that matter. Two are urgent. The rest sets the strategy for PY 2026 and beyond.</p>
+
+    <div class="tiles-grid">
+      <div class="tile">
+        <div class="tile-num">01</div>
+        <h3>Memory Care Units</h3>
+        <p>Become categorically ineligible. Any current MCU residents on the BAF must be unaligned within 15 days of signing.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-num">02</div>
+        <h3>Section 3.06 RCC framework</h3>
+        <p>New compliance regime. 17 disclosure categories per RCC, Leadership SSNs, 60-day onboarding per facility.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-num">03</div>
+        <h3>RCC respite eliminated</h3>
+        <p>All RCC residents are ineligible for respite in PY 2026, regardless of caregiver status. Previously only those without a caregiver.</p>
+      </div>
+      <div class="tile benefit">
+        <div class="tile-num">04</div>
+        <h3>Respite economics improve</h3>
+        <p>Rates rise to $138 / $104 / $321. Cap moves to $2,625, inflation-indexing retained. Positive for Private Residence populations.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-num">05</div>
+        <h3>15-day residence audit</h3>
+        <p>Every aligned beneficiary's residence must be verified within 15 days of execution. Clock starts at counter-signature.</p>
+      </div>
+      <div class="tile benefit">
+        <div class="tile-num">06</div>
+        <h3>Reporting load is lighter</h3>
+        <p>Health Equity Plans, sociodemographic mandates, and HRSN reporting reductions all carry forward. No new weight added.</p>
+      </div>
+    </div>
+
+    <div class="bottom-line">
+      <div class="bottom-line-label">★ The Bottom Line</div>
+      <div class="bottom-line-text">Net positive on revenue. Non-trivial new compliance build. Two hard deadlines start at counter-signature.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     TIMELINE - Full visual evolution of the 5 PAs
+     ============================================================ -->
+<section class="timeline-block">
+  <div class="container">
+    <span class="section-tag">A Chronology</span>
+    <h2>Five revisions, twenty-five months</h2>
+    <p class="section-dek">Each version did one main thing. Read together, they trace how CMS's posture toward residential care and respite economics shifted — and where Mindspan currently sits.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-year">2024</div>
+          <div class="tl-date-day">March 27</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-content-header">
+            <h3>The foundation</h3>
+            <span class="tl-badge">Original PA</span>
+          </div>
+          <p>The original 95-page Participation Agreement. Two participation tracks, eight-year performance period through June 30, 2032, the DCMP structure, the Health Equity Adjustment, original respite rates ($120 / $78 / $260), a $2,500 flat annual cap, mandatory annual Health Equity Plans, and CMS pre-approval on every Beneficiary Notification Letter.</p>
+          <div class="tl-signed">Executed by <strong>Lisa Thurman, COO</strong> on June 14, 2024</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-year">2025</div>
+          <div class="tl-date-day">February 20</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-content-header">
+            <h3>A targeted cleanup</h3>
+            <span class="tl-badge">First Amendment · Bilateral</span>
+          </div>
+          <p>Fixed the Long-Term Nursing Home definition (101+ days with ≤14-day gaps counted as continuous). Removed CMS pre-approval of Beneficiary Notification Letters. Created Section 9.10 Extreme and Uncontrollable Circumstances. Delayed Beneficiary Outreach Letters from PY 2024 to PY 2025. Added §16.03(A)(10) treating voluntary termination as a CMS termination event.</p>
+          <div class="tl-signed">Executed by <strong>Karl Tokita, CEO</strong> on February 20, 2025 · CMS countersigned February 28, 2025</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-year">2025</div>
+          <div class="tl-date-day">April 16</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-content-header">
+            <h3>The first restatement</h3>
+            <span class="tl-badge">First A&R PA</span>
+          </div>
+          <p>HEA renamed PIA. Annual Health Equity Plans eliminated. Sociodemographic mandates pared back; race, ethnicity, and preferred language removed. HRSN reporting made optional. The Caregiver definition expanded to include RCC staff when no Primary Caregiver is identified. First wave of RCC respite restriction (no respite for RCC residents without a Primary Caregiver). Direct care worker national training program required in states without licensure or certification.</p>
+          <div class="tl-signed">Executed by <strong>Karl Tokita, CEO</strong> on April 22, 2025 · CMS countersigned June 5, 2025</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">
+          <div class="tl-date-year">2025</div>
+          <div class="tl-date-day">September 11</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-content-header">
+            <h3>A unilateral correction</h3>
+            <span class="tl-badge">Sept 2025 Amendment · §18.04</span>
+          </div>
+          <p>CMS exercised its Section 18.04 authority to rewrite §9.02(D) Duplicative Services and §9.05(B) Respite without negotiation. In-home respite rose from $120 to <strong>$135</strong>. Adult day center became a daily unit at <strong>$102</strong>. Facility-based respite rose from $260 to <strong>$313</strong>. The Respite Cap became inflation-indexed via the HHA market basket minus productivity. The duplicative services list became CMS-mutable through the annual Payment Methodology Paper.</p>
+          <div class="tl-signed">Unilateral CMS amendment · Effective October 1, 2025</div>
+        </div>
+      </div>
+
+      <div class="tl-item current">
+        <div class="tl-date">
+          <div class="tl-date-year">2026</div>
+          <div class="tl-date-day">May 12</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-content-header">
+            <h3>The <em>operative</em> agreement</h3>
+            <span class="tl-badge">Second A&R PA · INCOMING</span>
+          </div>
+          <p><strong>Currently received from CMS, awaiting Mindspan counter-signature.</strong> Eight new Article 2 definitions (Memory Care Unit, Nursing Home, Partner ID, RCC Partner, RCC Partner ID, Private Residence, RCC Corporate Entity, Unalignment). New Section 3.06 RCC Partnership Requirements created (four pages, 17 documentation categories, prohibited arrangements). Memory Care Unit residents categorically ineligible. All RCC residents made ineligible for GUIDE Respite Services in PY 2026. Respite Cap raised to <strong>$2,625</strong>. Rates raised to <strong>$138 / $104 / $321</strong>. Fifteen-day PY 2026 residence audit required from contract execution. Sixty-day window to establish RCC Partner Organization Arrangements.</p>
+          <div class="tl-signed">Authorized signatory required · <strong>Karl Tokita, CEO</strong> expected · Counter-signature deadline pending CMS confirmation</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ============================================================
+       DOCUMENT INVENTORY
+       ============================================================ -->
+  <section class="section">
+    <span class="section-tag">At a Glance</span>
+    <h2>What's in force, what's incoming</h2>
+    <p class="section-dek">Mindspan's regulatory posture today rests on four executed PA documents plus the PY 2025 DRA. CMS has offered a single document — the Second A&R PA — that would replace all of them at once.</p>
+
+    <div class="inventory">
+      <div class="inv-row header">
+        <div>Document</div>
+        <div>Signatory</div>
+        <div>Date</div>
+        <div>Fate under May 12 PA</div>
+      </div>
+      <div class="inv-row">
+        <div class="inv-doc">Original PA</div>
+        <div class="inv-meta" data-label="Signatory">Lisa Thurman, COO</div>
+        <div class="inv-meta" data-label="Date">Executed 2024-06-14</div>
+        <div class="inv-fate">Replaced</div>
+      </div>
+      <div class="inv-row">
+        <div class="inv-doc">First Amendment</div>
+        <div class="inv-meta" data-label="Signatory">Karl Tokita, CEO</div>
+        <div class="inv-meta" data-label="Date">Executed 2025-02-20</div>
+        <div class="inv-fate">Replaced</div>
+      </div>
+      <div class="inv-row">
+        <div class="inv-doc">First A&amp;R PA</div>
+        <div class="inv-meta" data-label="Signatory">Karl Tokita, CEO</div>
+        <div class="inv-meta" data-label="Date">Executed 2025-04-22</div>
+        <div class="inv-fate">Replaced</div>
+      </div>
+      <div class="inv-row">
+        <div class="inv-doc">Sept 2025 Amendment</div>
+        <div class="inv-meta" data-label="Signatory">§18.04 unilateral</div>
+        <div class="inv-meta" data-label="Date">Effective 2025-10-01</div>
+        <div class="inv-fate">Replaced</div>
+      </div>
+      <div class="inv-row">
+        <div class="inv-doc">PY 2025 DRA</div>
+        <div class="inv-meta" data-label="Signatory">Margot Daiber</div>
+        <div class="inv-meta" data-label="Date">Signed 2025-08-06</div>
+        <div class="inv-fate kept">Annual re-attestation</div>
+      </div>
+    </div>
+
+    <div class="flag-note">
+      <div class="flag-note-label">★ Worth Flagging</div>
+      <p>The May 12 PA is a full restatement. There is no "selective acceptance." §16.03(A)(3) makes refusal to counter-sign a CMS-offered amendment a standalone termination ground. The "do nothing" path is not actually available.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SIX CHANGES IN DETAIL
+       ============================================================ -->
+  <section class="section">
+    <span class="section-tag">The Six Changes</span>
+    <h2>What changes from current to new</h2>
+    <p class="section-dek">Each change is shown twice: what's in force today under Mindspan's signed PA stack, and what would replace it on counter-signature.</p>
+
+    <div class="delta">
+      <div class="delta-head">
+        <div class="delta-num">01</div>
+        <div>
+          <div class="delta-tag">Eligibility</div>
+          <div class="delta-title">Memory Care residents become categorically ineligible</div>
+        </div>
+      </div>
+      <div class="delta-compare">
+        <div class="compare-box current">
+          <div class="compare-label">Current</div>
+          <div class="compare-sub">In force today</div>
+          <div class="compare-body">The First A&amp;R PA defines RCCs broadly and treats Memory Care Units as a subset of community-based settings. Memory Care residents could be aligned.</div>
+        </div>
+        <div class="compare-box incoming">
+          <div class="compare-label">May 12, 2026</div>
+          <div class="compare-sub">What would replace it</div>
+          <div class="compare-body">A formal Memory Care Unit definition is introduced and residents are excluded from the model entirely. Current MCU residents must be unaligned within <strong>15 days</strong>.</div>
+        </div>
+      </div>
+      <div class="delta-cite">Article 2  ·  §5.01(B)(1)  ·  §5.04(C)</div>
+    </div>
+
+    <div class="delta">
+      <div class="delta-head">
+        <div class="delta-num">02</div>
+        <div>
+          <div class="delta-tag">Compliance Build</div>
+          <div class="delta-title">New Section 3.06 creates an RCC Partner regime</div>
+        </div>
+      </div>
+      <div class="delta-compare">
+        <div class="compare-box current">
+          <div class="compare-label">Current</div>
+          <div class="compare-sub">In force today</div>
+          <div class="compare-body">RCC relationships operate as informal Partner Organizations under standard documentation expectations. No SSN disclosure, no continuous monitoring obligations.</div>
+        </div>
+        <div class="compare-box incoming">
+          <div class="compare-label">May 12, 2026</div>
+          <div class="compare-sub">What would replace it</div>
+          <div class="compare-body">Every RCC must become a CMS-approved RCC Partner: <strong>17 documentation categories</strong>, Leadership SSN disclosure, ≥5% ownership transparency, <strong>60-day setup window</strong>, annual review.</div>
+        </div>
+      </div>
+      <div class="delta-cite">§3.06 (four pages of new language)</div>
+    </div>
+
+    <div class="delta">
+      <div class="delta-head">
+        <div class="delta-num">03</div>
+        <div>
+          <div class="delta-tag">Revenue Rule</div>
+          <div class="delta-title">All RCC residents lose respite eligibility</div>
+        </div>
+      </div>
+      <div class="delta-compare">
+        <div class="compare-box current">
+          <div class="compare-label">Current</div>
+          <div class="compare-sub">In force today</div>
+          <div class="compare-body">Only RCC residents without an identified Primary Caregiver are ineligible for respite. Those with a caregiver can still receive respite.</div>
+        </div>
+        <div class="compare-box incoming">
+          <div class="compare-label">May 12, 2026</div>
+          <div class="compare-sub">What would replace it</div>
+          <div class="compare-body">Every RCC resident is ineligible for respite in PY 2026 and beyond, <strong>regardless of caregiver status</strong>. Respite revenue from RCC populations is gone.</div>
+        </div>
+      </div>
+      <div class="delta-cite">§9.05(C)(3)</div>
+    </div>
+
+    <div class="delta benefit">
+      <div class="delta-head">
+        <div class="delta-num">04</div>
+        <div>
+          <div class="delta-tag">Revenue Lift</div>
+          <div class="delta-title">Respite rates and cap rise again</div>
+        </div>
+      </div>
+      <div class="delta-compare">
+        <div class="compare-box current">
+          <div class="compare-label">Current</div>
+          <div class="compare-sub">In force today</div>
+          <div class="compare-body">Under the Sept 2025 amendment: $135 in-home/4-hr, $102 ADC/day, $313 facility/24-hr. Cap of $2,500 with inflation indexing.</div>
+        </div>
+        <div class="compare-box incoming">
+          <div class="compare-label">May 12, 2026</div>
+          <div class="compare-sub">What would replace it</div>
+          <div class="compare-body">Rates rise to <strong>$138 / $104 / $321</strong>. Cap lifts to <strong>$2,625</strong>, inflation indexing retained. Modest per-unit increase that compounds for Private Residence populations.</div>
+        </div>
+      </div>
+      <div class="delta-cite">§9.05(B)(1)  ·  §9.05(A)(3)</div>
+    </div>
+
+    <div class="delta">
+      <div class="delta-head">
+        <div class="delta-num">05</div>
+        <div>
+          <div class="delta-tag">Urgent</div>
+          <div class="delta-title">Fifteen days to audit every aligned beneficiary</div>
+        </div>
+      </div>
+      <div class="delta-compare">
+        <div class="compare-box current">
+          <div class="compare-label">Current</div>
+          <div class="compare-sub">In force today</div>
+          <div class="compare-body">No comparable PY-transition audit obligation exists. Residence verification is part of intake but not a periodic CMS-mandated review.</div>
+        </div>
+        <div class="compare-box incoming">
+          <div class="compare-label">May 12, 2026</div>
+          <div class="compare-sub">What would replace it</div>
+          <div class="compare-body">Within <strong>15 days</strong> of executing the Second A&amp;R PA, every aligned beneficiary's residence type must be reviewed and Unalignment notifications submitted for anyone in an ineligible setting.</div>
+        </div>
+      </div>
+      <div class="delta-cite">§5.04(C)</div>
+    </div>
+
+    <div class="delta benefit">
+      <div class="delta-head">
+        <div class="delta-num">06</div>
+        <div>
+          <div class="delta-tag">Operational Relief</div>
+          <div class="delta-title">Reporting load is meaningfully lighter</div>
+        </div>
+      </div>
+      <div class="delta-compare">
+        <div class="compare-box current">
+          <div class="compare-label">Current</div>
+          <div class="compare-sub">In force today</div>
+          <div class="compare-body">Sociodemographic and HRSN reporting was already pared back; Health Equity Plan annual requirements eliminated. But Beneficiary Notification Letter attestation and HRSN data flow remained.</div>
+        </div>
+        <div class="compare-box incoming">
+          <div class="compare-label">May 12, 2026</div>
+          <div class="compare-sub">What would replace it</div>
+          <div class="compare-body">All reductions carry forward. <strong>No new reporting obligations</strong> of comparable weight added. Ongoing reporting discipline is the same or lighter than today.</div>
+        </div>
+      </div>
+      <div class="delta-cite">§§5.03  ·  12.01(D)–(E)  ·  13.02</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NET POSITION - 3 Takeaways
+       ============================================================ -->
+  <section class="section">
+    <span class="section-tag">The Net Position</span>
+    <h2>What this means for Mindspan</h2>
+    <p class="section-dek">Reading the six changes against Mindspan's current deployment posture, three things stand out.</p>
+
+    <div class="takeaways">
+      <div class="takeaway">
+        <div class="takeaway-num">I.</div>
+        <div>
+          <h3>Revenue economics are still positive</h3>
+          <p>Rate and cap increases compound on top of what Mindspan already receives under the September 2025 amendment. For every Private Residence beneficiary with a Primary Caregiver, the May 12 PA is net favorable on cash. The loss is concentrated entirely in any current respite revenue tied to RCC residents — which, depending on Mindspan's population mix, may or may not be material.</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-num">II.</div>
+        <div>
+          <h3>The compliance build is non-trivial</h3>
+          <p>Section 3.06 is a meaningful new function, not a documentation update. It is the standing-up of an RCC partnership operations capability with disclosure intake, ongoing monitoring, and a 60-day onboarding cycle per facility. For any organization currently relying on informal RCC relationships, this is a real cost center that did not exist under any prior PA Mindspan has signed.</p>
+        </div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-num">III.</div>
+        <div>
+          <h3>The clock starts at counter-signature</h3>
+          <p>Section 5.04(C) imposes a hard 15-day audit obligation from the Effective Date. The 60-day RCC partnership window for in-place residents begins at the same moment. Both run in parallel. Before signing, Mindspan should know exactly which currently aligned beneficiaries are in which residence type — running that inventory pre-signing removes any operational ambiguity on Day One.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEXT STEPS - 4 Pre-signature Moves
+       ============================================================ -->
+  <section class="section">
+    <span class="section-tag">Next Steps</span>
+    <h2>Four moves before counter-signature</h2>
+    <p class="section-dek">Sequence these before signing to keep Mindspan's Day One execution clean.</p>
+
+    <div class="actions">
+      <div class="action">
+        <div class="action-num">01</div>
+        <div>
+          <h3>Inventory aligned beneficiaries by residence type</h3>
+          <p>Pull the current Beneficiary Alignment File and classify each beneficiary into Private Residence, RCC, Memory Care Unit, or Nursing Home. The 15-day audit obligation begins at counter-signature; running the inventory pre-signing converts the audit from a discovery exercise into a documented confirmation.</p>
+        </div>
+      </div>
+      <div class="action">
+        <div class="action-num">02</div>
+        <div>
+          <h3>Prepare §3.06 disclosure packages for current RCC relationships</h3>
+          <p>For any RCC currently hosting aligned beneficiaries, draft the disclosure package now: Leadership SSNs and DOBs, organizational chart, ≥5% ownership, financial methodology, non-duplication evidence. Day One of the 60-day window starts at counter-signature; pre-built packages let CMS submission happen on Day Two.</p>
+        </div>
+      </div>
+      <div class="action">
+        <div class="action-num">03</div>
+        <div>
+          <h3>Confirm signatories</h3>
+          <p>Verify Karl Tokita as the CEO-level signatory for the Second A&amp;R PA, or pre-designate a successor with documented authority. Confirm Margot Daiber as the PY 2026 DRA signatory, or pre-designate. Both should be in place before CMS's signing deadline.</p>
+        </div>
+      </div>
+      <div class="action">
+        <div class="action-num">04</div>
+        <div>
+          <h3>Brief leadership on the §3.06 build</h3>
+          <p>RCC partnership operations is a new function. Before signing, Mindspan leadership should align on who owns this function, what its staffing looks like, and whether existing RCC relationships should be consolidated to a smaller set of strategically important partners before the 60-day clock starts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================
+     GLOSSARY APPENDIX
+     ============================================================ -->
+<section class="glossary-section">
+  <div class="container">
+    <span class="section-tag">Appendix</span>
+    <h2>A glossary of acronyms</h2>
+    <p class="section-dek">Terms used throughout this brief and across the underlying PA documents.</p>
+
+    <div class="glossary-grid">
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">A&amp;R PA</span><span class="gloss-full">Amended &amp; Restated Participation Agreement</span></div>
+        <div class="gloss-def">A complete rewrite of the original PA. The <strong>Second A&amp;R PA</strong> received May 12, 2026 is the incoming version; Mindspan currently operates under the First A&amp;R PA dated April 16, 2025.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">BAF</span><span class="gloss-full">Beneficiary Alignment File</span></div>
+        <div class="gloss-def">The monthly CMS file listing all beneficiaries aligned to a participant. Foundation of the 15-day residence audit obligation under §5.04(C).</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">CMS</span><span class="gloss-full">Centers for Medicare &amp; Medicaid Services</span></div>
+        <div class="gloss-def">The federal agency administering the GUIDE Model through its Innovation Center. Counterparty to every PA.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">DCMP</span><span class="gloss-full">Dementia Care Management Payment</span></div>
+        <div class="gloss-def">The monthly per-beneficiary payment from CMS, tiered by patient complexity and caregiver burden and adjusted by the PBA and PIA.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">DCW</span><span class="gloss-full">Direct Care Worker</span></div>
+        <div class="gloss-def">An individual delivering in-home respite. Required to complete a national training program in states without licensure or certification.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">DRA</span><span class="gloss-full">Data Request &amp; Attestation Form</span></div>
+        <div class="gloss-def">The HIPAA-covered form submitted annually to request Medicare data from CMS. PY 2025 DRA signed by Margot Daiber on August 6, 2025.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">FFS</span><span class="gloss-full">Fee-for-Service</span></div>
+        <div class="gloss-def">Traditional Medicare reimbursement. Services on the duplicative services list cannot be billed FFS in addition to the DCMP.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">HEA</span><span class="gloss-full">Health Equity Adjustment</span></div>
+        <div class="gloss-def">The original DCMP adjustment. <strong>Renamed PIA</strong> in the First A&amp;R PA. Mechanics unchanged.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">HHA</span><span class="gloss-full">Home Health Agency</span></div>
+        <div class="gloss-def">The agency type whose market basket index is used to inflate the annual Respite Cap, less a productivity adjustment.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">HRSN</span><span class="gloss-full">Health-Related Social Needs</span></div>
+        <div class="gloss-def">Food, transportation, housing, and similar non-medical needs. Reporting was mandatory in the original PA; made <strong>optional</strong> in the First A&amp;R PA.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">LTNH</span><span class="gloss-full">Long-Term Nursing Home Resident</span></div>
+        <div class="gloss-def">A beneficiary with a nursing home stay of <strong>101+ days</strong> (with ≤14-day gaps counted as continuous). Triggers immediate Unalignment.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">MCU</span><span class="gloss-full">Memory Care Unit</span></div>
+        <div class="gloss-def">A secured residential environment for individuals with dementia. Defined for the first time in the May 12, 2026 PA and made <strong>categorically ineligible</strong>.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">PA</span><span class="gloss-full">Participation Agreement</span></div>
+        <div class="gloss-def">The contract between CMS and Mindspan. The May 12 PA would consolidate all four currently executed PA documents into one.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">PBA</span><span class="gloss-full">Performance-Based Adjustment</span></div>
+        <div class="gloss-def">The annual DCMP adjustment tied to performance on Total Per Capita Cost and Long-Term Nursing Home Stay measures.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">PIA</span><span class="gloss-full">Population &amp; Income Adjustment</span></div>
+        <div class="gloss-def">The renamed HEA. +$15/month to the DCMP for top-80th-percentile beneficiaries; −$6/month for bottom 50%.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">PMP</span><span class="gloss-full">Payment Methodology Paper</span></div>
+        <div class="gloss-def">Annual CMS document establishing (and updating) the duplicative services list and the respite cap inflation adjustment.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">POA</span><span class="gloss-full">Partner Organization Arrangement</span></div>
+        <div class="gloss-def">The written agreement between a Participant and a Partner Organization. RCC POAs must additionally meet §3.06 criteria.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">POR</span><span class="gloss-full">Partner Organization Roster</span></div>
+        <div class="gloss-def">CMS-maintained list of approved Partner Organizations. RCCs must appear here before alignment of residents can begin.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">PY</span><span class="gloss-full">Performance Year</span></div>
+        <div class="gloss-def">An annual cycle running July 1 to June 30. <strong>PY 2026</strong> is the active year for the transition audit and RCC partnership setup.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">RCC</span><span class="gloss-full">Residential Care Community</span></div>
+        <div class="gloss-def">Assisted living, group home, board and care, adult family home, or similar congregate residential setting. Subject to the new §3.06 framework.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">SSN</span><span class="gloss-full">Social Security Number</span></div>
+        <div class="gloss-def">Required disclosure under §3.06 for every Leadership Position at an RCC Partner or RCC Corporate Entity. A material new transparency obligation.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">TIN</span><span class="gloss-full">Taxpayer Identification Number</span></div>
+        <div class="gloss-def">Federal tax ID. Required in the 17-category RCC Partner documentation file.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">TPCC</span><span class="gloss-full">Total Per Capita Cost</span></div>
+        <div class="gloss-def">One of two quality measures driving the PBA. Tracks total Medicare cost per aligned beneficiary against benchmarks.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">§1135</span><span class="gloss-full">Section 1135 Waiver</span></div>
+        <div class="gloss-def">Provision of the Social Security Act authorizing HHS to waive certain Medicare requirements during a Public Health Emergency.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">§3.06</span><span class="gloss-full">RCC Partnership Requirements</span></div>
+        <div class="gloss-def">The new section creating the RCC Partner regime. Four pages of new compliance obligations not present in any currently signed PA document.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">§5.04(C)</span><span class="gloss-full">PY 2026 Transition</span></div>
+        <div class="gloss-def">The new section requiring a 15-day residence audit of every aligned beneficiary upon execution of the Second A&amp;R PA.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">§16.03(A)(3)</span><span class="gloss-full">Termination Ground</span></div>
+        <div class="gloss-def">PA provision making refusal to counter-sign a CMS-offered amendment a standalone termination event.</div>
+      </div>
+
+      <div class="gloss">
+        <div class="gloss-term"><span class="gloss-acronym">§18.04</span><span class="gloss-full">Unilateral CMS Amendment Authority</span></div>
+        <div class="gloss-def">PA clause permitting CMS to amend the agreement without the Participant's signature. Used in the Sept 2025 Amendment.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COLOPHON
+     ============================================================ -->
+<footer class="colophon">
+  <p><strong>Mindspan · PA Comparison Brief · Vol. I, No. 1 · May 2026</strong></p>
+  <p>Compiled from RIIID Medical Group Irvine's executed PA stack and the May 12, 2026 Second A&amp;R PA</p>
+  <p style="margin-top: 16px;">Internal use only · Do not distribute without explicit approval</p>
+</footer>
+
+</body>
+</html>
